@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive binary search tree visualizer for insertion, deletion, search, traversal, validation, height, and lowest common ancestor." />
+  <title>BST Visualizer</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <main class="app-shell" id="mainContent">
+    <header class="top-bar">
+      <div class="title-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" aria-label="BST logo">
+            <circle cx="24" cy="10" r="6"></circle>
+            <circle cx="12" cy="34" r="6"></circle>
+            <circle cx="36" cy="34" r="6"></circle>
+            <path d="M24 16 L12 28"></path>
+            <path d="M24 16 L36 28"></path>
+          </svg>
+        </div>
+
+        <div class="title-copy">
+          <p class="eyebrow">Binary Search Tree</p>
+          <h1>BST Visualizer</h1>
+          <p class="subtitle">Interactive insertion, search, deletion, traversal, validation, height, and LCA in one clean workspace.</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="metric-strip" aria-label="Tree metrics">
+          <article class="metric">
+            <span id="nodeCount">0</span>
+            <label>Nodes</label>
+          </article>
+          <article class="metric">
+            <span id="treeHeight">-1</span>
+            <label>Height</label>
+          </article>
+          <article class="metric">
+            <span id="bstStatus">Valid</span>
+            <label>BST</label>
+          </article>
+        </div>
+
+        <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle theme" title="Toggle theme"></button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="controls" aria-label="BST controls">
+        <form class="control-group" id="insertForm">
+          <div class="group-head">
+            <h2>Insert nodes</h2>
+            <p>Add one or many values.</p>
+          </div>
+
+          <label for="insertValue">Values</label>
+          <div class="control-row">
+            <input id="insertValue" type="text" inputmode="numeric" autocomplete="off" placeholder="45, 12, 90" />
+            <button type="submit">Insert</button>
+          </div>
+          <small class="input-hint">Use commas or spaces between numbers.</small>
+        </form>
+
+        <form class="control-group" id="searchForm">
+          <div class="group-head">
+            <h2>Search</h2>
+            <p>Trace the path to a value.</p>
+          </div>
+
+          <label for="searchValue">Value</label>
+          <div class="control-row">
+            <input id="searchValue" type="number" autocomplete="off" placeholder="40" />
+            <button type="submit">Search</button>
+          </div>
+        </form>
+
+        <form class="control-group" id="deleteForm">
+          <div class="group-head">
+            <h2>Delete</h2>
+            <p>Remove a node safely.</p>
+          </div>
+
+          <label for="deleteValue">Value</label>
+          <div class="control-row">
+            <input id="deleteValue" type="number" autocomplete="off" placeholder="30" />
+            <button class="danger" type="submit">Delete</button>
+          </div>
+        </form>
+
+        <section class="control-group">
+          <div class="group-head">
+            <h2>Traversals</h2>
+            <p>Animate the visit order.</p>
+          </div>
+
+          <div class="button-grid">
+            <button type="button" data-traversal="inorder">Inorder</button>
+            <button type="button" data-traversal="preorder">Preorder</button>
+            <button type="button" data-traversal="postorder">Postorder</button>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <div class="group-head">
+            <h2>Tools</h2>
+            <p>Inspect tree properties.</p>
+          </div>
+
+          <div class="button-grid">
+            <button type="button" id="validateButton" class="secondary">Validate BST</button>
+            <button type="button" id="heightButton" class="secondary">Find Height</button>
+          </div>
+        </section>
+
+        <form class="control-group" id="lcaForm">
+          <div class="group-head">
+            <h2>Lowest common ancestor</h2>
+            <p>Find where two values meet.</p>
+          </div>
+
+          <div class="split-row">
+            <label>
+              First
+              <input id="lcaValueA" type="number" autocomplete="off" placeholder="20" />
+            </label>
+            <label>
+              Second
+              <input id="lcaValueB" type="number" autocomplete="off" placeholder="80" />
+            </label>
+          </div>
+
+          <button type="submit" class="full-button">Find LCA</button>
+        </form>
+
+        <section class="control-group">
+          <div class="group-head">
+            <h2>Tree</h2>
+            <p>Start fresh or use a sample.</p>
+          </div>
+
+          <div class="button-grid">
+            <button type="button" id="exampleButton" class="secondary">Load Example</button>
+            <button type="button" id="clearButton" class="secondary">Clear</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="visual-area">
+        <div class="status-bar" id="statusBar" data-tone="ready" aria-live="polite">
+          <div class="status-copy">
+            <span class="status-dot" aria-hidden="true"></span>
+            <div>
+              <strong id="statusTitle">Ready</strong>
+              <span id="statusText">Example tree loaded.</span>
+            </div>
+          </div>
+          <div class="status-badge">Live</div>
+        </div>
+
+        <div class="legend" aria-label="Node meaning">
+          <span class="legend-item"><i class="legend-swatch swatch-path"></i>Path</span>
+          <span class="legend-item"><i class="legend-swatch swatch-found"></i>Found</span>
+          <span class="legend-item"><i class="legend-swatch swatch-lca"></i>LCA</span>
+          <span class="legend-item"><i class="legend-swatch swatch-invalid"></i>Invalid</span>
+        </div>
+
+        <div class="canvas-wrap">
+          <svg id="treeSvg" role="img" aria-label="Binary search tree visualization"></svg>
+        </div>
+
+        <section class="output-panel" aria-label="Operation results">
+          <div class="result-block">
+            <span class="result-label">Traversal</span>
+            <output id="traversalOutput">-</output>
+          </div>
+
+          <div class="result-block">
+            <span class="result-label">LCA</span>
+            <output id="lcaOutput">-</output>
+          </div>
+
+          <div class="result-block log-block">
+            <span class="result-label">Activity log</span>
+            <ol id="eventLog"></ol>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+  <noscript>This visualizer needs JavaScript enabled to run.</noscript>
+</body>
+</html>
